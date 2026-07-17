@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 from collections.abc import Iterator
+import json
 import shutil
 import subprocess
+from urllib.parse import quote
 
-from google import genai
-from google.genai import types
+import requests
 
 
 DEFAULT_SYSTEM_PROMPT = (
@@ -54,20 +55,47 @@ class AI:
         self.system_prompt = system_prompt
 
         if provider == "gemini":
-            self.client = genai.Client(api_key=api_key or _get_api_key(provider))
+            self.api_key = api_key or _get_api_key(provider)
         else:
             raise ValueError(f"Unsupported AI provider: {provider}")
 
     def stream(self, message: object) -> Iterator[str]:
         """Yield response text as Gemini produces it."""
-        chunks = self.client.models.generate_content_stream(
-            model=self.model,
-            contents=str(message),
-            config=types.GenerateContentConfig(system_instruction=self.system_prompt),
+        model = quote(self.model, safe="")
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{model}:streamGenerateContent?alt=sse"
         )
-        for chunk in chunks:
-            if chunk.text:
-                yield chunk.text
+        payload = {
+            "systemInstruction": {"parts": [{"text": self.system_prompt}]},
+            "contents": [
+                {"role": "user", "parts": [{"text": str(message)}]},
+            ],
+        }
+
+        with requests.post(
+            url,
+            headers={
+                "Content-Type": "application/json",
+                "x-goog-api-key": self.api_key,
+            },
+            json=payload,
+            stream=True,
+            timeout=(10, 300),
+        ) as response:
+            response.raise_for_status()
+            for line in response.iter_lines(decode_unicode=True):
+                if not line or not line.startswith("data:"):
+                    continue
+                event = line.removeprefix("data:").strip()
+                if not event or event == "[DONE]":
+                    continue
+                data = json.loads(event)
+                for candidate in data.get("candidates", ()):
+                    for part in candidate.get("content", {}).get("parts", ()):
+                        text = part.get("text")
+                        if text:
+                            yield text
 
     def message(self, message: object) -> str:
         """Return a complete response for callers that do not need streaming."""
