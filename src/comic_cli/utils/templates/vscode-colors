@@ -1,0 +1,16 @@
+{{ colors.background.default.hex }}
+{{ colors.error.default.hex }}
+{{ colors.success.default.hex }}
+{{ colors.warning.default.hex }}
+{{ colors.primary.default.hex }}
+{{ colors.secondary.default.hex }}
+{{ colors.tertiary.default.hex }}
+{{ colors.foreground.default.hex }}
+{{ colors.surface_variant.default.hex }}
+{{ colors.error.default.hex | auto_lightness: 10.0 }}
+{{ colors.success.default.hex | auto_lightness: 10.0 }}
+{{ colors.warning.default.hex | auto_lightness: 10.0 }}
+{{ colors.primary.default.hex | auto_lightness: 10.0 }}
+{{ colors.secondary.default.hex | auto_lightness: 10.0 }}
+{{ colors.tertiary.default.hex | auto_lightness: 10.0 }}
+{{ colors.on_background.default.hex }}

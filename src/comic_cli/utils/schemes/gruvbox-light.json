@@ -1,0 +1,14 @@
+{
+  "dark": false,
+  "background": "#fbf1c7",
+  "surface": "#ebdbb2",
+  "overlay": "#d5c4a1",
+  "foreground": "#3c3836",
+  "muted": "#928374",
+  "primary": "#076678",
+  "secondary": "#8f3f71",
+  "tertiary": "#427b58",
+  "error": "#cc241d",
+  "warning": "#d79921",
+  "success": "#98971a"
+}

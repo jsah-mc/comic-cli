@@ -1,0 +1,28 @@
+{
+  "checksum": ":)",
+  "wallpaper": "{{ image }}",
+  "alpha": "100",
+  "special": {
+    "background": "{{ colors.background.default.hex }}",
+    "foreground": "{{ colors.on_background.default.hex }}",
+    "cursor": "{{ colors.primary.default.hex }}"
+  },
+  "colors": {
+    "color0": "{{ colors.background.default.hex }}",
+    "color1": "{{ colors.error.default.hex }}",
+    "color2": "{{ colors.success.default.hex }}",
+    "color3": "{{ colors.warning.default.hex }}",
+    "color4": "{{ colors.primary.default.hex }}",
+    "color5": "{{ colors.secondary.default.hex }}",
+    "color6": "{{ colors.tertiary.default.hex }}",
+    "color7": "{{ colors.foreground.default.hex }}",
+    "color8": "{{ colors.surface_variant.default.hex }}",
+    "color9": "{{ colors.error.default.hex | auto_lightness: 10.0 }}",
+    "color10": "{{ colors.success.default.hex | auto_lightness: 10.0 }}",
+    "color11": "{{ colors.warning.default.hex | auto_lightness: 10.0 }}",
+    "color12": "{{ colors.primary.default.hex | auto_lightness: 10.0 }}",
+    "color13": "{{ colors.secondary.default.hex | auto_lightness: 10.0 }}",
+    "color14": "{{ colors.tertiary.default.hex | auto_lightness: 10.0 }}",
+    "color15": "{{ colors.on_background.default.hex }}"
+  }
+}

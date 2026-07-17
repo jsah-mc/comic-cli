@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "comic-cli"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "google-genai>=2.12.1",
+    "materialyoucolor>=3.0.2",
+]
+
+[project.scripts]
+comic-cli = "comic_cli.main:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["comic_cli*"]
+
+[tool.setuptools.package-data]
+comic_cli = ["utils/templates/*", "utils/schemes/*.json"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.uv]
+package = true
+override-dependencies = [
+    "pillow>=10.4.0"
+]
